@@ -23,6 +23,7 @@ openssl x509 -in server.crt -noout -ocsp_uri
 ```bash
 openssl ocsp \
   -issuer sub-ca-dev.crt \
+  -CAfile cacerts.crt \
   -cert badr_ouarafana.crt \
   -url http://dev-project.pki:2560 \
   -resp_text
